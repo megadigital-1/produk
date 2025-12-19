@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGA STORE</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0b0f1a;color:#fff}
+    header{background:linear-gradient(135deg,#7f1d1d,#0f172a);padding:28px 16px;text-align:center}
+    header img{width:120px;border-radius:50%;box-shadow:0 0 20px rgba(0,0,0,.5);margin-bottom:10px}
+    header h1{margin:8px 0 4px;font-size:30px;letter-spacing:2px}
+    header p{margin:0;opacity:.85}
+    section{max-width:980px;margin:auto;padding:24px 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:#111827;border-radius:16px;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,.4)}
+    .card h2{margin-top:0;color:#38bdf8}
+    .product{border:1px solid #1f2937;border-radius:14px;padding:14px}
+    .product h3{margin:0 0 6px}
+    .price{font-weight:bold;color:#22c55e}
+    .btn{display:inline-block;padding:12px 22px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;text-decoration:none;border-radius:999px;font-weight:bold}
+    .btn.alt{background:linear-gradient(135deg,#38bdf8,#2563eb)}
+    .btn.block{display:block;text-align:center}
+    footer{text-align:center;padding:18px;font-size:14px;opacity:.6}
+    form{display:grid;gap:12px}
+    input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #1f2937;background:#0b1220;color:#fff}
+    label{font-size:14px;opacity:.9}
+    @media(max-width:600px){header h1{font-size:26px}}
+  </style>
+</head>
+<body><header>
+  <img src="logo.png" alt="MEGA STORE Logo" />
+  <h1>MEGA STORE</h1>
+  <p>NOKOS • BOT • LOGO • APK</p>
+</header><section>
+  <div class="card">
+    <h2>📦 Katalog Produk</h2>
+    <div class="grid">
+      <div class="product">
+        <h3>1️⃣ NOKOS</h3>
+        <div class="price">Rp4.000</div>
+      </div>
+      <div class="product">
+        <h3>2️⃣ BOT PUSH KONTAK</h3>
+        <div class="price">Rp500</div>
+      </div>
+      <div class="product">
+        <h3>3️⃣ LOGO JB</h3>
+        <div class="price">Rp1.000</div>
+      </div>
+      <div class="product">
+        <h3>4️⃣ APK BAND</h3>
+        <div class="price">Rp2.000</div>
+      </div>
+      <div class="product">
+        <h3>5️⃣ APK BUG</h3>
+        <div class="price">Rp2.000</div>
+      </div>
+    </div>
+  </div>  <div class="card">
+    <h2>📝 Form Order</h2>
+    <form onsubmit="event.preventDefault();orderWA();">
+      <div>
+        <label>Nama</label>
+        <input id="nama" placeholder="Nama kamu" required />
+      </div>
+      <div>
+        <label>Pilih Produk</label>
+        <select id="produk" required>
+          <option value="NOKOS - Rp4.000">NOKOS - Rp4.000</option>
+          <option value="BOT PUSH KONTAK - Rp500">BOT PUSH KONTAK - Rp500</option>
+          <option value="LOGO JB - Rp1.000">LOGO JB - Rp1.000</option>
+          <option value="APK BAND - Rp2.000">APK BAND - Rp2.000</option>
+          <option value="APK BUG - Rp2.000">APK BUG - Rp2.000</option>
+        </select>
+      </div>
+      <div>
+        <label>Catatan</label>
+        <textarea id="catatan" rows="3" placeholder="Detail tambahan (jika ada)"></textarea>
+      </div>
+      <button class="btn block" type="submit">Order via WhatsApp</button>
+    </form>
+  </div>  <div class="card" style="text-align:center">
+    <h2>📲 Kontak Admin</h2>
+    <a class="btn alt" href="https://wa.me/6283827886480" target="_blank">Chat WhatsApp</a>
+  </div>
+</section><footer>© 2025 MEGA STORE • All Rights Reserved</footer><script>
+function orderWA(){
+  const nama=document.getElementById('nama').value;
+  const produk=document.getElementById('produk').value;
+  const catatan=document.getElementById('catatan').value;
+  const text=`Halo admin, saya mau order.%0A%0ANama: ${nama}%0AProduk: ${produk}%0ACatatan: ${catatan}`;
+  window.open('https://wa.me/6283827886480?text='+text,'_blank');
+}
+</script></body>
+</html>
